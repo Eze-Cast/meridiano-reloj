@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridiano: un reloj de pulsera en la web</title>
+    <meta name="description" content="Reloj con hora real de siete ciudades, cronógrafo que funciona y fase de la luna. Elige carátula, caja y correa." />
+    <meta name="theme-color" content="#cbd6cc" />
+    <meta property="og:title" content="Meridiano: un reloj de pulsera en la web" />
+    <meta property="og:description" content="Hora real, cronógrafo que funciona y fase de la luna." />
+    <meta property="og:image" content="https://eze-cast.github.io/meridiano-reloj/assets/vista.png" />
+    <link rel="icon" href="assets/icono.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&family=Marcellus&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body data-caratula="verde" data-caja="acero" data-correa="cafe">
+    <main>
+      <section class="texto">
+        <p class="marca">Meridiano</p>
+
+        <h1 id="hora-escrita"></h1>
+        <p class="luna" id="luna-escrita"></p>
+
+        <div class="ciudades" id="ciudades" role="group" aria-label="Ciudad"></div>
+
+        <div class="cronografo">
+          <p class="cronografo-tiempo" id="cronografo-tiempo" role="timer">00:00.0</p>
+          <button class="boton" id="crono-iniciar" type="button">Iniciar cronógrafo</button>
+          <button class="boton boton-suave" id="crono-reiniciar" type="button">Poner en cero</button>
+        </div>
+
+        <div class="opciones">
+          <fieldset id="opcion-caratula"><legend>Carátula</legend></fieldset>
+          <fieldset id="opcion-caja"><legend>Caja</legend></fieldset>
+          <fieldset id="opcion-correa"><legend>Correa</legend></fieldset>
+        </div>
+
+        <p class="credito">
+          Reloj imaginario dibujado con código por <a href="https://www.ezekielcastillo.com.mx/">Ezekiel Castillo</a>
+        </p>
+      </section>
+
+      <section class="vitrina" aria-label="Reloj">
+        <div class="reloj" id="reloj">
+          <div class="correa correa-arriba"></div>
+          <div class="correa correa-abajo"></div>
+          <div class="asa asa-1"></div>
+          <div class="asa asa-2"></div>
+          <div class="asa asa-3"></div>
+          <div class="asa asa-4"></div>
+          <button class="pulsador pulsador-arriba" id="pulsador-arriba" type="button" aria-label="Iniciar o detener el cronógrafo"></button>
+          <div class="corona"></div>
+          <button class="pulsador pulsador-abajo" id="pulsador-abajo" type="button" aria-label="Poner el cronógrafo en cero"></button>
+          <div class="caja"></div>
+          <div class="bisel"></div>
+          <div class="caratula"></div>
+          <svg id="esfera" viewBox="0 0 600 600" aria-hidden="true"></svg>
+          <div class="cristal"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/astros.js" defer></script>
+    <script src="js/esfera.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

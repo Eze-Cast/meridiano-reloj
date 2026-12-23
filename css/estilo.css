@@ -1,0 +1,521 @@
+:root {
+  --fondo: #cbd6cc;
+  --tinta: #13261e;
+  --suave: #41574c;
+  --dial: #1e4d3c;
+  --dial-luz: #3d7d64;
+  --dial-sombra: #0b261c;
+  --metal-1: #f8f9fa;
+  --metal-2: #8a9197;
+  --metal-3: #cfd4d8;
+  --metal-4: #5d646a;
+  --cuero: #70452a;
+  --cuero-sombra: #48290f;
+  --hilo: #d9b48c;
+  --brillo: 30deg;
+}
+
+[data-caratula="azul"] {
+  --fondo: #c6d0de;
+  --tinta: #101d33;
+  --suave: #43526b;
+  --dial: #1f3c68;
+  --dial-luz: #4a72ab;
+  --dial-sombra: #0b1a33;
+}
+
+[data-caratula="salmon"] {
+  --fondo: #efd3c8;
+  --tinta: #3a1a12;
+  --suave: #76483b;
+  --dial: #dd9c82;
+  --dial-luz: #f7c9b4;
+  --dial-sombra: #b46d53;
+}
+
+[data-caratula="vino"] {
+  --fondo: #dcc7cd;
+  --tinta: #33101b;
+  --suave: #6d424e;
+  --dial: #6a1b31;
+  --dial-luz: #a5425d;
+  --dial-sombra: #360914;
+}
+
+[data-caja="oro"] {
+  --metal-1: #fff3d6;
+  --metal-2: #b58a45;
+  --metal-3: #ecce96;
+  --metal-4: #7e5a24;
+}
+
+[data-correa="negra"] {
+  --cuero: #2c2a2a;
+  --cuero-sombra: #121111;
+  --hilo: #77716c;
+}
+
+[data-correa="gris"] {
+  --cuero: #8d8f90;
+  --cuero-sombra: #5f6264;
+  --hilo: #e4e5e5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: "Commissioner", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  transition: background 0.7s, color 0.7s;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 4px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(400px, 0.8fr) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0 40px clamp(24px, 6vw, 104px);
+}
+
+.marca {
+  font-family: "Marcellus", serif;
+  font-size: 22px;
+}
+
+h1 {
+  min-height: 2.2em;
+  margin-top: clamp(24px, 6vh, 64px);
+  font-family: "Marcellus", serif;
+  font-size: clamp(38px, 4.3vw, 66px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.luna {
+  margin-top: 16px;
+  color: var(--suave);
+}
+
+.ciudades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 26px;
+}
+
+.ciudades button {
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  color: var(--suave);
+}
+
+.ciudades button:hover {
+  color: var(--tinta);
+}
+
+.ciudades button[aria-pressed="true"] {
+  border-color: currentColor;
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.cronografo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 32px;
+}
+
+.cronografo-tiempo {
+  min-width: 128px;
+  font-family: "Marcellus", serif;
+  font-size: 32px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.boton {
+  min-width: 178px;
+  padding: 11px 20px;
+  background: var(--tinta);
+  color: var(--fondo);
+  transition: opacity 0.2s;
+}
+
+.boton:hover {
+  opacity: 0.85;
+}
+
+.boton-suave {
+  min-width: 0;
+  padding-inline: 6px;
+  background: none;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 36px;
+  margin-top: 36px;
+}
+
+fieldset {
+  display: flex;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--suave);
+}
+
+.muestra {
+  cursor: pointer;
+}
+
+.muestra input {
+  position: absolute;
+  opacity: 0;
+}
+
+.muestra span {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color);
+}
+
+.muestra input:checked + span {
+  outline: 1.5px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.muestra input:focus-visible + span {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.credito {
+  margin-top: 40px;
+  color: var(--suave);
+  font-size: 15px;
+}
+
+.credito a {
+  color: var(--tinta);
+}
+
+.vitrina {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.reloj {
+  position: relative;
+  width: min(74vh, 43vw);
+  aspect-ratio: 1;
+}
+
+.reloj > * {
+  position: absolute;
+}
+
+.caja,
+.bisel,
+.caratula,
+.cristal,
+#esfera {
+  border-radius: 50%;
+}
+
+.caja {
+  inset: 0;
+  background: conic-gradient(
+    from var(--brillo),
+    var(--metal-1),
+    var(--metal-2) 32deg,
+    var(--metal-3) 78deg,
+    var(--metal-4) 132deg,
+    var(--metal-1) 180deg,
+    var(--metal-2) 224deg,
+    var(--metal-3) 272deg,
+    var(--metal-4) 322deg,
+    var(--metal-1)
+  );
+  box-shadow: 0 34px 60px -14px rgb(0 0 0 / 0.5), 0 8px 18px rgb(0 0 0 / 0.25);
+}
+
+.bisel {
+  inset: 3.4%;
+  background: conic-gradient(
+    from calc(var(--brillo) + 160deg),
+    var(--metal-3),
+    var(--metal-1) 40deg,
+    var(--metal-2) 100deg,
+    var(--metal-3) 170deg,
+    var(--metal-1) 215deg,
+    var(--metal-4) 290deg,
+    var(--metal-3)
+  );
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15), 0 0 3px rgb(0 0 0 / 0.4);
+}
+
+.caratula {
+  inset: 6.6%;
+  background:
+    radial-gradient(circle, transparent 56%, rgb(0 0 0 / 0.3) 100%),
+    conic-gradient(
+      from calc(var(--brillo) * 1.4),
+      var(--dial),
+      var(--dial-luz) 38deg,
+      var(--dial) 84deg,
+      var(--dial-sombra) 134deg,
+      var(--dial) 180deg,
+      var(--dial-luz) 218deg,
+      var(--dial) 264deg,
+      var(--dial-sombra) 314deg,
+      var(--dial)
+    );
+  box-shadow: inset 0 10px 24px rgb(0 0 0 / 0.55), inset 0 0 0 2px rgb(0 0 0 / 0.4);
+}
+
+#esfera {
+  inset: 6.6%;
+  width: 86.8%;
+}
+
+.cristal {
+  inset: 6.6%;
+  background: linear-gradient(calc(var(--brillo) + 105deg), rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.03) 36%, transparent 48%);
+  pointer-events: none;
+}
+
+.correa {
+  left: 24%;
+  right: 24%;
+  height: 62%;
+  background: linear-gradient(90deg, var(--cuero-sombra), var(--cuero) 16% 84%, var(--cuero-sombra));
+  transition: background 0.4s;
+}
+
+.correa::before,
+.correa::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: repeating-linear-gradient(var(--hilo) 0 11px, transparent 11px 19px);
+}
+
+.correa::before {
+  left: 6%;
+}
+
+.correa::after {
+  right: 6%;
+}
+
+.correa-arriba {
+  bottom: 92%;
+}
+
+.correa-abajo {
+  top: 92%;
+}
+
+.asa {
+  width: 8.5%;
+  height: 25%;
+  background: linear-gradient(90deg, var(--metal-4), var(--metal-1) 32%, var(--metal-3) 60%, var(--metal-2));
+}
+
+.asa-1,
+.asa-3 {
+  left: 15.5%;
+}
+
+.asa-2,
+.asa-4 {
+  right: 15.5%;
+}
+
+.asa-1,
+.asa-2 {
+  top: -7%;
+  border-radius: 14px 14px 0 0;
+}
+
+.asa-3,
+.asa-4 {
+  bottom: -7%;
+  border-radius: 0 0 14px 14px;
+}
+
+.corona {
+  top: 44%;
+  right: -7%;
+  width: 9%;
+  height: 12%;
+  border-radius: 6px 12px 12px 6px;
+  background:
+    repeating-linear-gradient(rgb(0 0 0 / 0.35) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, var(--metal-4), var(--metal-1) 45%, var(--metal-2));
+}
+
+.pulsador {
+  width: 12%;
+  height: 7.5%;
+  border-radius: 4px 9px 9px 4px;
+  background: linear-gradient(var(--metal-1), var(--metal-2) 60%, var(--metal-4));
+  transition: translate 0.1s;
+}
+
+.pulsador::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.pulsador-arriba {
+  top: 21.5%;
+  right: 0;
+  rotate: -31deg;
+}
+
+.pulsador-abajo {
+  bottom: 21.5%;
+  right: 0;
+  rotate: 31deg;
+}
+
+.pulsador:active,
+.pulsador.hundido {
+  translate: -7px 0;
+}
+
+#esfera text {
+  font-family: "Marcellus", serif;
+  fill: var(--marca-dial, #fff);
+  text-anchor: middle;
+}
+
+.trazo-dial {
+  stroke: var(--marca-dial, #fff);
+}
+
+.subesfera {
+  fill: rgb(0 0 0 / 0.17);
+  stroke: rgb(255 255 255 / 0.2);
+}
+
+.indice {
+  fill: url(#metal-indice);
+}
+
+.manecilla {
+  fill: url(#metal-manecilla);
+}
+
+.acento {
+  fill: #ff7a45;
+}
+
+[data-caratula="salmon"] {
+  --marca-dial: #3a1a12;
+}
+
+[data-caratula="salmon"] .acento {
+  fill: #1d3a63;
+}
+
+[data-caratula="salmon"] .subesfera {
+  fill: rgb(255 255 255 / 0.2);
+  stroke: rgb(58 26 18 / 0.3);
+}
+
+[data-caratula="salmon"] .metal-claro {
+  stop-color: #6d5148;
+}
+
+[data-caratula="salmon"] .metal-oscuro {
+  stop-color: #2a120c;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vitrina {
+    position: relative;
+    order: -1;
+    height: 118vw;
+    max-height: 72dvh;
+  }
+
+  .reloj {
+    width: min(76vw, 48dvh);
+  }
+
+  .texto {
+    padding: 8px 24px 40px;
+  }
+
+  .marca {
+    display: none;
+  }
+
+  h1 {
+    margin-top: 16px;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
